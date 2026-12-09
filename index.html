@@ -159,6 +159,33 @@ a{color:inherit}button{font:inherit;color:inherit}
 <main class="wrap menus" id="menus"></main>
 
 <style>
+.where{padding:18px 16px 4px}
+.wh{display:flex;align-items:center;justify-content:center;gap:10px;margin:6px 0 14px;font-size:22px;font-weight:700;letter-spacing:.06em;color:light-dark(var(--navy),var(--gold2))}
+.wh svg{width:24px;height:24px;color:var(--gold);animation:bob 2s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-4px)}}
+.mapc{position:relative;display:block;height:250px;border-radius:20px;overflow:hidden;border:1.5px solid light-dark(#dccbb0,#5a4e3c);box-shadow:0 14px 34px rgb(20 30 45/.18);text-decoration:none;color:#fff;background:var(--tile);transition:transform .2s,box-shadow .2s}
+.mapc:hover{transform:translateY(-2px);box-shadow:0 18px 40px rgb(20 30 45/.26)}
+.mapc:active{transform:scale(.98)}
+.mapc:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.mapc iframe{position:absolute;inset:0;width:100%;height:100%;border:0;pointer-events:none}
+.mo{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;gap:10px;padding:26px 12px 12px;background:linear-gradient(transparent,rgb(20 28 40/.92) 45%)}
+.mo .pp{flex:none;width:36px;height:36px;border-radius:50%;background:var(--gold);color:var(--deep);display:grid;place-items:center}
+.mo .pp svg{width:19px;height:19px}
+.mo b{display:block;font-size:15px;line-height:1.25}
+.mo small{display:block;font-size:13px;color:var(--gold2)}
+.mo .go{margin-left:auto;flex:none;padding:8px 12px;border-radius:999px;background:#fff;color:var(--deep);font-weight:700;font-size:13px;white-space:nowrap}
+.mapbtns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
+</style>
+<section class="wrap where" id="konum">
+  <h2 class="wh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-6.5 7-12a7 7 0 0 0-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>NEREDEYİZ ?</h2>
+  <a class="mapc" id="mapl" href="https://www.google.com/maps/search/?api=1&query=%C4%B0lhan%20Ayal%C4%B1n%20Sigorta%2C%20Alt%C4%B1eyl%C3%BCl%20Mah.%20Ke%C3%A7eci%20Sok.%20No%3A7%2C%20Alt%C4%B1eyl%C3%BCl/Bal%C4%B1kesir" target="_blank" rel="noopener" aria-label="Konumu haritada aç">
+    <iframe src="https://www.google.com/maps?q=%C4%B0lhan%20Ayal%C4%B1n%20Sigorta%2C%20Alt%C4%B1eyl%C3%BCl%20Mah.%20Ke%C3%A7eci%20Sok.%20No%3A7%2C%20Alt%C4%B1eyl%C3%BCl/Bal%C4%B1kesir&z=16&hl=tr&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="İlhan Ayalın Sigorta konumu" tabindex="-1"></iframe>
+    <span class="mo"><span class="pp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-6.5 7-12a7 7 0 0 0-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg></span><span><b>Altıeylül Mah. Keçeci Sok. No:7</b><small>Altıeylül / Balıkesir</small></span><span class="go">Yol tarifi ↗</span></span>
+  </a>
+  <div class="mapbtns"><a class="btn fx" href="https://www.google.com/maps/search/?api=1&query=%C4%B0lhan%20Ayal%C4%B1n%20Sigorta%2C%20Alt%C4%B1eyl%C3%BCl%20Mah.%20Ke%C3%A7eci%20Sok.%20No%3A7%2C%20Alt%C4%B1eyl%C3%BCl/Bal%C4%B1kesir" target="_blank" rel="noopener">Google Haritalar</a><a class="btn ghost fx" href="https://maps.apple.com/?ll=39.645031,27.882324&q=%C4%B0lhan%20Ayal%C4%B1n%20Sigorta" target="_blank" rel="noopener">Apple Haritalar</a></div>
+</section>
+
+<style>
 footer{text-align:center;color:var(--mute);font-size:13px;padding:20px 16px 40px}
 .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);opacity:0;background:var(--ink);color:var(--bg);padding:11px 18px;border-radius:14px;font-weight:600;font-size:14px;transition:.3s cubic-bezier(.2,.8,.2,1);pointer-events:none;box-shadow:0 10px 30px rgb(0 0 0/.25)}
 .toast.on{opacity:1;transform:translate(-50%,0)}
@@ -198,9 +225,6 @@ const menus=[
   {id:'hizmetler',t:'Hizmetlerimiz',s:'Sigorta branşları',i:'shield',h:`
     <ul class="svc">${svcs.map(([a,b])=>`<li>${a}<small>${b}</small></li>`).join('')}</ul>
     <p class="note">Tüm branşlarda en uygun teklif için WhatsApp'tan yazın.</p>`},
-  {id:'konum',t:'Konum',s:'Altıeylül / Balıkesir',i:'pin',h:`
-    <p style="font-weight:600">${INFO.adres}</p>
-    <div class="btns"><a class="btn fx" href="https://maps.google.com/?q=${enc(INFO.adres)}" target="_blank" rel="noopener">Google Haritalar</a><a class="btn ghost fx" href="https://maps.apple.com/?q=${enc(INFO.adres)}" target="_blank" rel="noopener">Apple Haritalar</a></div>`},
   {id:'odeme',t:'Ödeme / IBAN',s:INFO.banka,i:'card',h:`
     <div class="row"><div><div class="lab">Hesap sahibi</div><div style="font-weight:700">${INFO.ibanAd}</div></div></div>
     <div class="row"><div><div class="lab">Banka</div><div class="val">${INFO.banka}</div></div></div>
@@ -256,6 +280,10 @@ if(rev){rev.addEventListener('click',e=>{
   setTimeout(()=>{location.href=rev.href},850);
   setTimeout(()=>rev.classList.remove('go'),2500);
 })}
+}
+{
+const ml=document.getElementById('mapl');
+if(ml&&/iPhone|iPad|iPod/.test(navigator.userAgent))ml.href='https://maps.apple.com/?ll=39.645031,27.882324&q=%C4%B0lhan%20Ayal%C4%B1n%20Sigorta';
 }
 </script>
 </body>
